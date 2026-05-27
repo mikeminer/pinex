@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pinex</title>
+    <meta
+      name="description"
+      content="Pinex turns TradingView alerts into Hyperliquid orders with server-side bots, Signal API routing, and on-chain SaaS tiers on Base."
+    />
+    <meta property="og:title" content="Pinex" />
+    <meta property="og:description" content="TradingView to Hyperliquid execution layer." />
+    <meta property="og:image" content="https://pinex.vercel.app/assets/pinex-banner.svg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pinex" />
+    <meta name="twitter:description" content="TradingView to Hyperliquid execution layer." />
+    <meta name="twitter:image" content="https://pinex.vercel.app/assets/pinex-banner.svg" />
+    <link rel="icon" href="/assets/pinex-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=pinex22" />
+  </head>
+  <body>
+    <canvas id="flow-canvas" aria-hidden="true"></canvas>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="#home" data-landing-link aria-label="Pinex home" data-i18n-aria-label="brand.home">
+          <img class="brand-logo" src="/assets/pinex-logo.svg" alt="" />
+          <span>Pinex</span>
+        </a>
+        <nav>
+          <a href="#platform" data-landing-link data-i18n="nav.platform">Platform</a>
+          <a href="#integrations" data-landing-link data-i18n="nav.integrations">Integrations</a>
+          <a href="#creator" data-landing-link data-i18n="nav.creator">Creator coin</a>
+          <a href="#pricing" data-landing-link data-i18n="nav.pricing">Pricing</a>
+          <a href="/api/docs">API</a>
+        </nav>
+        <div class="wallet-actions">
+          <label class="language-control">
+            <span data-i18n="language.label">Lingua</span>
+            <select id="language-select" aria-label="Language" data-i18n-aria-label="language.aria">
+              <option value="it">IT</option>
+              <option value="en">EN</option>
+              <option value="es">ES</option>
+            </select>
+          </label>
+          <button class="secondary" type="button" data-open-dashboard data-i18n="actions.launch_app">Launch App</button>
+          <button id="connect-wallet" type="button" data-i18n="actions.connect_wallet">Connect Wallet</button>
+          <button id="logout" class="secondary" type="button" hidden data-i18n="actions.logout">Logout</button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section id="landing-view" class="landing-view">
+          <section class="landing-hero" id="home">
+            <div class="hero-copy">
+              <p class="eyebrow" data-i18n="hero.eyebrow">TradingView -> Pinex -> Hyperliquid</p>
+              <h1>Pinex</h1>
+              <p class="lede" data-i18n="hero.lede">
+                L'execution layer Web3 per trasformare alert TradingView in ordini Hyperliquid, con bot server-side,
+                guardrail di rischio e monetizzazione SaaS on-chain su Base.
+              </p>
+              <div class="hero-actions">
+                <button type="button" data-open-dashboard data-i18n="actions.launch_app">Launch App</button>
+                <a class="text-link" href="#pricing" data-landing-link data-i18n="actions.view_tiers">View tiers</a>
+                <a class="text-link" href="#integrations" data-landing-link data-i18n="actions.how_it_works">How it works</a>
+              </div>
+            </div>
+            <div class="hero-visual" aria-label="Pinex live execution flow" data-i18n-aria-label="hero.proof_aria">
+              <div class="visual-header">
+                <img src="/assets/pinex-logo.svg" alt="" />
+                <div>
+                  <span>Pinex Signal Router</span>
+                  <strong data-i18n="hero.proof_title">Webhook ricevuto</strong>
+                </div>
+              </div>
+              <div class="visual-flow" aria-hidden="true">
+                <div class="visual-node tv-node">
+                  <span>TradingView</span>
+                  <strong>Alert</strong>
+                </div>
+                <div class="visual-line"></div>
+                <div class="visual-node pinex-node">
+                  <span>Pinex</span>
+                  <strong>Risk OK</strong>
+                </div>
+                <div class="visual-line"></div>
+                <div class="visual-node hl-node">
+                  <span>Hyperliquid</span>
+                  <strong>Dry run</strong>
+                </div>
+              </div>
+              <pre class="visual-code">{
+  "bot_id": "pinex5",
+  "coin": "BTC",
+  "action": "open_position",
+  "dry_run": true
+}</pre>
+              <div class="visual-stats">
+                <span>BTC · ETH · SOL</span>
+                <span data-i18n="hero.proof_meta">Risk check -> Hyperliquid signer -> alert log</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="brand-banner" aria-label="Pinex banner" data-i18n-aria-label="banner.aria">
+            <img src="/assets/pinex-banner.svg" alt="Pinex - TradingView to Hyperliquid execution layer" data-i18n-alt="banner.alt" />
+          </section>
+
+          <section class="signal-rail" aria-label="Pinex integrations" data-i18n-aria-label="rail.aria">
+            <span data-i18n="rail.tradingview">TradingView Alerts</span>
+            <span>Signal API</span>
+            <span>Web3 Login</span>
+            <span>Hyperliquid</span>
+            <span>Base ETH</span>
+            <span>PAPPARDELLE Buyback</span>
+          </section>
+
+          <section class="presentation-band" id="platform">
+            <div class="section-copy">
+              <p class="eyebrow" data-i18n="platform.eyebrow">Execution platform</p>
+              <h2 data-i18n="platform.title">Una dashboard per creare bot, ricevere segnali e controllare ogni ordine.</h2>
+              <p data-i18n="platform.body">
+                Pinex resta acceso lato server anche quando chiudi la pagina. TradingView invia il segnale, Pinex valida
+                secret, bot, coin, size, slippage e dry-run, poi passa l'ordine al signer Hyperliquid autorizzato.
+              </p>
+            </div>
+            <div class="feature-grid">
+              <article class="feature-card">
+                <span>01</span>
+                <h3>Signal API</h3>
+                <p data-i18n="feature.signal_api">Endpoint personale per TradingView, con JSON pronto da copiare e secret ruotabile.</p>
+              </article>
+              <article class="feature-card">
+                <span>02</span>
+                <h3>Bot routing</h3>
+                <p data-i18n="feature.bot_routing">Ogni segnale usa un bot_id, cosi' puoi separare testnet, mainnet, vault e strategie.</p>
+              </article>
+              <article class="feature-card">
+                <span>03</span>
+                <h3>Risk guardrails</h3>
+                <p data-i18n="feature.guardrails">Whitelist coin, max notional, slippage e dry-run proteggono l'esecuzione prima dell'ordine.</p>
+              </article>
+              <article class="feature-card">
+                <span>04</span>
+                <h3>SaaS Web3</h3>
+                <p data-i18n="feature.saas">Login wallet, tier on-chain e prezzi letti direttamente dallo smart contract su Base.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="market-band">
+            <div class="market-copy">
+              <p class="eyebrow" data-i18n="markets.eyebrow">Markets</p>
+              <h2 data-i18n="markets.title">Un solo layer per le tue strategie Hyperliquid.</h2>
+              <p data-i18n="markets.body">
+                Parti con BTC, ETH e SOL, poi estendi i bot alle coin abilitate dal tuo piano e dai guardrail che
+                imposti nella dashboard.
+              </p>
+            </div>
+            <div class="market-board" aria-label="Supported market examples" data-i18n-aria-label="markets.aria">
+              <span>BTC</span>
+              <span>ETH</span>
+              <span>SOL</span>
+              <span>ARB</span>
+              <span>OP</span>
+              <span>HYPE</span>
+            </div>
+          </section>
+
+          <section class="flow-section" id="integrations">
+            <div class="section-head">
+              <h2 data-i18n="flow.title">Integration Flow</h2>
+              <span data-i18n="flow.subtitle">TradingView to Hyperliquid</span>
+            </div>
+            <div class="flow-grid">
+              <article class="flow-card">
+                <span>1</span>
+                <h3 data-i18n="flow.step1_title">TradingView Alert</h3>
+                <p data-i18n="flow.step1">Incolli la Signal API URL e il JSON generato da Pinex nel messaggio dell'alert.</p>
+              </article>
+              <article class="flow-card">
+                <span>2</span>
+                <h3 data-i18n="flow.step2_title">Webhook Trigger</h3>
+                <p data-i18n="flow.step2">Pinex riceve il webhook, valida il secret e sceglie il bot tramite bot_id.</p>
+              </article>
+              <article class="flow-card">
+                <span>3</span>
+                <h3 data-i18n="flow.step3_title">Execution Check</h3>
+                <p data-i18n="flow.step3">Coin, size, notional, slippage, network e dry-run vengono controllati prima dell'invio.</p>
+              </article>
+              <article class="flow-card">
+                <span>4</span>
+                <h3 data-i18n="flow.step4_title">Hyperliquid Order</h3>
+                <p data-i18n="flow.step4">Il signer API piazza l'ordine e la dashboard salva alert, esito e audit trail.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="creator-section" id="creator">
+            <div class="creator-copy">
+              <p class="eyebrow" data-i18n="creator.eyebrow">Creator economy</p>
+              <h2 data-i18n="creator.title">Il revenue Pinex alimenta buyback del creator token PAPPARDELLE.</h2>
+              <p data-i18n="creator.body1">
+                Ogni tier deposita ETH nello smart contract Pinex su Base. Il revenue del progetto viene usato per
+                buyback periodici del creator token PAPPARDELLE.
+              </p>
+              <p>
+                <span data-i18n="creator.body2_prefix">Il creator e'</span> <strong>pappardelle.eth</strong>.
+                <span data-i18n="creator.body2_suffix">Se vuoi supportarlo puoi comprare il creator token su</span>
+                <a href="https://zora.co/@pappardelle" target="_blank" rel="noreferrer">Zora</a>.
+              </p>
+            </div>
+            <div class="creator-token" aria-label="PAPPARDELLE creator token" data-i18n-aria-label="creator.token_aria">
+              <span>PAPPARDELLE</span>
+              <strong>Base ETH -> Buyback</strong>
+              <small data-i18n="creator.token_meta">creator: pappardelle.eth</small>
+            </div>
+          </section>
+
+          <section class="pricing" id="pricing">
+            <div class="section-head">
+              <h2 data-i18n="nav.pricing">Pricing</h2>
+              <span data-i18n="pricing.subtitle">Base ETH / 30 days</span>
+            </div>
+            <p class="pricing-note" data-i18n="pricing.note">
+              I prezzi dei tier vengono letti direttamente dallo smart contract Pinex su Base. Ogni pagamento deposita
+              ETH nel contratto e il revenue del progetto viene usato per buyback periodici del creator token
+              PAPPARDELLE. Il creator e' pappardelle.eth; se vuoi supportarlo puoi comprare il creator token
+              PAPPARDELLE su
+            </p>
+            <p class="pricing-note">
+              <a href="https://zora.co/@pappardelle" target="_blank" rel="noreferrer" data-i18n="pricing.zora_link">Supporta pappardelle.eth su Zora</a>
+            </p>
+            <div id="plans" class="plan-grid"></div>
+            <div id="crypto-checkout" class="crypto-checkout" hidden>
+              <div class="panel-head">
+                <h2 id="checkout-title" data-i18n="checkout.title">Base checkout</h2>
+                <span id="checkout-status" data-i18n="checkout.waiting">Waiting for tx</span>
+              </div>
+              <div class="checkout-grid">
+                <label>
+                  <span data-i18n="checkout.contract">Contract</span>
+                  <input id="checkout-contract" readonly />
+                </label>
+                <label>
+                  <span data-i18n="checkout.token">PAPPARDELLE token</span>
+                  <input id="checkout-token" readonly />
+                </label>
+                <label>
+                  <span data-i18n="checkout.amount">Base ETH amount</span>
+                  <input id="checkout-amount" readonly />
+                </label>
+                <label>
+                  <span data-i18n="checkout.payment_ref">Payment ref</span>
+                  <input id="checkout-payment-ref" readonly />
+                </label>
+                <label>
+                  <span data-i18n="checkout.tx_hash">Transaction hash</span>
+                  <input id="checkout-tx" placeholder="0x..." autocomplete="off" />
+                </label>
+                <label>
+                  <span data-i18n="checkout.calldata">Contract calldata</span>
+                  <input id="checkout-calldata" readonly />
+                </label>
+              </div>
+              <div class="checkout-actions">
+                <button id="send-base-payment" class="secondary" type="button" data-i18n="checkout.send">Send on Base</button>
+                <button id="verify-payment" type="button" data-i18n="checkout.verify">Verify Payment</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="landing-cta">
+            <p class="eyebrow" data-i18n="cta.eyebrow">Get started</p>
+            <h2 data-i18n="cta.title">Configura il primo bot e manda un segnale dry-run in pochi minuti.</h2>
+            <div class="hero-actions">
+              <button type="button" data-open-dashboard data-i18n="actions.launch_app">Launch App</button>
+              <a class="text-link" href="/api/docs" data-i18n="actions.open_api_docs">Open API docs</a>
+            </div>
+          </section>
+        </section>
+
+        <section id="dashboard-view" class="dashboard-view" hidden>
+          <section class="dashboard-hero" id="dashboard">
+            <div class="dashboard-copy">
+              <p class="eyebrow">Pinex app</p>
+              <h2 data-i18n="dashboard.title">Execution dashboard</h2>
+              <p data-i18n="dashboard.body">Gestisci wallet, Signal API, bot Hyperliquid, alert ricevuti e test di esecuzione.</p>
+            </div>
+            <section class="metrics" aria-live="polite">
+              <div class="metric">
+                <span data-i18n="metrics.plan">Plan</span>
+                <strong id="metric-plan">-</strong>
+              </div>
+              <div class="metric">
+                <span data-i18n="metrics.signals">Signals</span>
+                <strong id="metric-webhooks">-</strong>
+              </div>
+              <div class="metric">
+                <span data-i18n="metrics.orders">Orders</span>
+                <strong id="metric-orders">-</strong>
+              </div>
+              <div class="metric">
+                <span data-i18n="metrics.bots">Bots</span>
+                <strong id="metric-accounts">-</strong>
+              </div>
+            </section>
+          </section>
+
+          <section class="setup-flow" aria-label="Execution layer setup" data-i18n-aria-label="setup.aria">
+            <div class="setup-step" data-step="wallet">
+              <span>1</span>
+              <strong data-i18n="setup.wallet">Connect Wallet</strong>
+            </div>
+            <div class="setup-step" data-step="bot">
+              <span>2</span>
+              <strong data-i18n="setup.bot">Create Bot</strong>
+            </div>
+            <div class="setup-step" data-step="test">
+              <span>3</span>
+              <strong data-i18n="setup.test">Test Bot</strong>
+            </div>
+            <div class="setup-step" data-step="signal">
+              <span>4</span>
+              <strong data-i18n="setup.signal">Send Signal</strong>
+            </div>
+          </section>
+
+          <section class="workspace">
+            <section class="panel" id="access">
+              <div class="panel-head">
+                <h2 data-i18n="access.title">Access</h2>
+                <span id="wallet-state" data-i18n="state.disconnected">Disconnected</span>
+              </div>
+              <div class="access-grid">
+                <label>
+                  <span data-i18n="access.wallet">Wallet</span>
+                  <input id="wallet-address" readonly value="-" />
+                </label>
+                <label>
+                  <span data-i18n="access.session">Session</span>
+                  <input id="session-expiry" readonly value="-" />
+                </label>
+                <label>
+                  <span data-i18n="access.signal_secret">Signal secret</span>
+                  <input id="webhook-secret-output" readonly placeholder="Connect wallet to generate signal secret" data-i18n-placeholder="access.signal_secret_placeholder" />
+                </label>
+              </div>
+              <div class="access-actions">
+                <button id="rotate-webhook-secret" class="secondary" type="button" data-i18n="access.rotate_secret">Rotate Signal Secret</button>
+              </div>
+            </section>
+
+            <section class="panel" id="signal-api">
+              <div class="panel-head">
+                <h2 class="service-title">
+                  <span class="service-mark tradingview-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" focusable="false">
+                      <path d="M10.8 22.8h12.1a6.4 6.4 0 0 0 1-12.7A8.1 8.1 0 0 0 8.5 8.9a6.9 6.9 0 0 0 2.3 13.9Z" />
+                      <circle cx="20.7" cy="13.1" r="2.1" />
+                      <path d="M19.2 17.4h6.4" />
+                    </svg>
+                  </span>
+                  <span>Signal API</span>
+                </h2>
+                <span id="tenant-slug" data-i18n="state.no_tenant">No tenant</span>
+              </div>
+              <div class="setup-guide">
+                <strong data-i18n="signal.guide_title">Come inviare segnali a Pinex</strong>
+                <ul>
+                  <li data-i18n="signal.guide_1">In TradingView apri Alert, abilita Webhook URL e incolla la Signal API URL.</li>
+                  <li data-i18n="signal.guide_2">Nel campo Message incolla il JSON e modifica bot_id, coin, is_buy e size_usd.</li>
+                  <li data-i18n="signal.guide_3">Il campo secret deve essere il Signal secret generato in Access.</li>
+                  <li data-i18n="signal.guide_4">Usa dry_run true finche' non hai verificato tutto in Alerts.</li>
+                </ul>
+              </div>
+              <div class="copy-row">
+                <label>
+                  Signal API URL
+                  <input id="webhook-url" readonly placeholder="Connect wallet to generate Signal API URL" data-i18n-placeholder="signal.url_placeholder" />
+                </label>
+                <button id="copy-webhook-url" class="secondary" type="button" data-i18n="signal.copy_url">Copy Signal URL</button>
+              </div>
+              <div class="copy-row">
+                <label>
+                  Bot ID
+                  <input id="webhook-account-label" readonly value="main-testnet" />
+                </label>
+                <button id="copy-payload-template" class="secondary" type="button" data-i18n="signal.copy_json">Copy JSON</button>
+              </div>
+              <pre id="payload-template"></pre>
+            </section>
+          </section>
+
+          <section class="panel" id="bots">
+            <div class="panel-head">
+              <h2 class="service-title">
+                <span class="service-mark hyperliquid-mark" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M16 3.8 27.2 16 16 28.2 4.8 16 16 3.8Z" />
+                    <path d="M10.7 16h10.6M16 10.5v11" />
+                    <circle cx="16" cy="16" r="2.2" />
+                  </svg>
+                </span>
+              <span data-i18n="metrics.bots">Bots</span>
+              </h2>
+              <span id="account-state" data-i18n="state.disconnected">Disconnected</span>
+            </div>
+            <div class="setup-guide">
+              <strong data-i18n="bots.guide_title">Come configurare un bot Hyperliquid</strong>
+              <ul>
+                <li data-i18n="bots.guide_1">Bot ID e' il nome che userai nei segnali come bot_id, ad esempio pinex5.</li>
+                <li data-i18n="bots.guide_2">Main account address e' il wallet Hyperliquid che possiede fondi, margine e posizioni.</li>
+                <li data-i18n="bots.guide_3">API private key e' la chiave privata dell'API wallet/agent autorizzato a firmare ordini.</li>
+                <li data-i18n="bots.guide_4">API wallet address e' opzionale e serve solo come riferimento visivo dell'agent pubblico.</li>
+                <li data-i18n="bots.guide_5">Network deve combaciare con l'ambiente della chiave API: testnet per prove, mainnet per ordini reali.</li>
+                <li data-i18n="bots.guide_6">Dopo il salvataggio usa Test Bot per verificare rete, signer API e account senza inviare ordini.</li>
+                <li data-i18n="bots.guide_7">Coins, Max notional, Slippage e Dry run sono i guardrail applicati a ogni ordine ricevuto.</li>
+              </ul>
+            </div>
+            <form id="account-form" class="grid-form">
+              <label>
+                Bot ID
+                <input name="label" placeholder="pinex5" required />
+              </label>
+              <label>
+                <span data-i18n="bots.main_account">Hyperliquid main account address</span>
+                <input
+                  name="account_address"
+                  placeholder="0x wallet principale con fondi"
+                  title="Wallet Hyperliquid principale: quello con fondi, margine e posizioni. Non e' l'API wallet."
+                  data-i18n-placeholder="bots.main_account_placeholder"
+                  data-i18n-title="bots.main_account_title"
+                  required
+                />
+              </label>
+              <label>
+                <span data-i18n="bots.api_private_key">API wallet private key</span>
+                <input
+                  name="api_private_key"
+                  type="password"
+                  placeholder="0x chiave privata agent"
+                  title="Chiave privata dell'API wallet/agent autorizzato su Hyperliquid."
+                  data-i18n-placeholder="bots.api_private_key_placeholder"
+                  data-i18n-title="bots.api_private_key_title"
+                  required
+                />
+              </label>
+              <label>
+                <span data-i18n="bots.api_wallet">API wallet address</span>
+                <input
+                  name="api_wallet_address"
+                  placeholder="0x agent pubblico opzionale"
+                  title="Indirizzo pubblico dell'API wallet/agent. Non sostituisce il main account address."
+                  data-i18n-placeholder="bots.api_wallet_placeholder"
+                  data-i18n-title="bots.api_wallet_title"
+                />
+              </label>
+              <label>
+                <span data-i18n="bots.vault">Vault address</span>
+                <input
+                  name="vault_address"
+                  placeholder="0x vault/sub-account opzionale"
+                  title="Vault o sub-account Hyperliquid opzionale."
+                  data-i18n-placeholder="bots.vault_placeholder"
+                  data-i18n-title="bots.vault_title"
+                />
+              </label>
+              <label>
+                <span data-i18n="bots.network">Network</span>
+                <select name="network">
+                  <option value="testnet">testnet</option>
+                  <option value="mainnet">mainnet</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="bots.coins">Coins</span>
+                <input name="allowed_coins" value="BTC,ETH,SOL" />
+              </label>
+              <label>
+                <span data-i18n="bots.max_notional">Max notional USD</span>
+                <input name="max_order_notional_usd" type="number" min="1" value="1000" />
+              </label>
+              <label>
+                <span data-i18n="bots.slippage">Slippage</span>
+                <input name="default_slippage" type="number" min="0.001" max="0.5" step="0.001" value="0.05" />
+              </label>
+              <label class="check">
+                <input name="dry_run_default" type="checkbox" checked />
+                <span data-i18n="bots.dry_run">Dry run</span>
+              </label>
+              <button type="submit" data-i18n="bots.create">Create Bot</button>
+            </form>
+            <div id="accounts-list" class="list"></div>
+          </section>
+
+          <section class="panel" id="alerts">
+            <div class="panel-head">
+              <h2 data-i18n="alerts.title">Alerts</h2>
+              <button id="refresh-executions" class="secondary" type="button" data-i18n="actions.refresh">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="table.status">Status</th>
+                    <th>Coin</th>
+                    <th data-i18n="table.side">Side</th>
+                    <th data-i18n="table.type">Type</th>
+                    <th data-i18n="table.size">Size</th>
+                    <th>Notional</th>
+                    <th data-i18n="table.time">Time</th>
+                  </tr>
+                </thead>
+                <tbody id="execution-rows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel contract-admin" id="contract-admin" hidden>
+            <div class="panel-head">
+              <h2 data-i18n="admin.title">Contract Admin</h2>
+              <span id="admin-contract-state" data-i18n="admin.owner_only">Owner only</span>
+            </div>
+            <div class="setup-guide">
+              <strong data-i18n="admin.guide_title">Impostazione prezzi tier</strong>
+              <ul>
+                <li data-i18n="admin.guide_1">Questo pannello appare solo al wallet owner dello smart contract Pinex su Base.</li>
+                <li data-i18n="admin.guide_2">Il backend prepara la transazione setTier, ma il wallet owner deve firmarla.</li>
+                <li data-i18n="admin.guide_3">Dopo la conferma, i prezzi pubblici vengono riletti direttamente dal contratto.</li>
+              </ul>
+            </div>
+            <div class="admin-contract-grid">
+              <label>
+                <span data-i18n="checkout.contract">Contract</span>
+                <input id="admin-contract-address" readonly />
+              </label>
+              <label>
+                <span data-i18n="admin.owner_wallet">Owner wallet</span>
+                <input id="admin-owner-address" readonly />
+              </label>
+              <label>
+                <span data-i18n="admin.treasury">Treasury</span>
+                <input id="admin-treasury-address" readonly />
+              </label>
+              <label>
+                <span data-i18n="admin.contract_balance">Contract ETH balance</span>
+                <input id="admin-contract-balance" readonly />
+              </label>
+            </div>
+            <div id="admin-tier-list" class="admin-tier-list"></div>
+            <div class="access-actions">
+              <button id="refresh-contract-admin" class="secondary" type="button" data-i18n="admin.refresh">Refresh Contract Admin</button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js?v=pinex22"></script>
+  </body>
+</html>

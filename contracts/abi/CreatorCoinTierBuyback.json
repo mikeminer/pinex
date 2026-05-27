@@ -1,0 +1,96 @@
+[
+  {
+    "type": "event",
+    "name": "TierConfigured",
+    "inputs": [
+      { "name": "tier", "type": "uint8", "indexed": true },
+      { "name": "priceWei", "type": "uint256", "indexed": false },
+      { "name": "enabled", "type": "bool", "indexed": false }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "TierPaid",
+    "inputs": [
+      { "name": "payer", "type": "address", "indexed": true },
+      { "name": "tenantRef", "type": "bytes32", "indexed": true },
+      { "name": "tier", "type": "uint8", "indexed": true },
+      { "name": "amountWei", "type": "uint256", "indexed": false },
+      { "name": "paymentRef", "type": "bytes32", "indexed": false }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "function",
+    "name": "owner",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address" }]
+  },
+  {
+    "type": "function",
+    "name": "tokenTreasury",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address" }]
+  },
+  {
+    "type": "function",
+    "name": "tiers",
+    "stateMutability": "view",
+    "inputs": [{ "name": "tier", "type": "uint8" }],
+    "outputs": [
+      { "name": "priceWei", "type": "uint256" },
+      { "name": "enabled", "type": "bool" }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "setTier",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      { "name": "tier", "type": "uint8" },
+      { "name": "priceWei", "type": "uint256" },
+      { "name": "enabled", "type": "bool" }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "payTier",
+    "stateMutability": "payable",
+    "inputs": [
+      { "name": "tier", "type": "uint8" },
+      { "name": "tenantRef", "type": "bytes32" },
+      { "name": "paymentRef", "type": "bytes32" }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "payTierAndBuyback",
+    "stateMutability": "payable",
+    "inputs": [
+      { "name": "tier", "type": "uint8" },
+      { "name": "tenantRef", "type": "bytes32" },
+      { "name": "paymentRef", "type": "bytes32" },
+      { "name": "swapTarget", "type": "address" },
+      { "name": "swapData", "type": "bytes" },
+      { "name": "minTokensOut", "type": "uint256" }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "executeBuyback",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      { "name": "swapTarget", "type": "address" },
+      { "name": "swapData", "type": "bytes" },
+      { "name": "amountWei", "type": "uint256" },
+      { "name": "minTokensOut", "type": "uint256" }
+    ],
+    "outputs": []
+  }
+]

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Pinex</title>
+  <desc id="desc">Pinex execution layer logo</desc>
+  <rect width="128" height="128" rx="24" fill="#111813"/>
+  <path d="M28 83V45h34c15.6 0 25 8.1 25 21.4S77.6 88 62 88H46v19H28V83Zm18-11h14.4c5.7 0 8.8-2.1 8.8-5.7 0-3.7-3.1-5.8-8.8-5.8H46V72Z" fill="#F5F7F4"/>
+  <path d="M69 39h16l10.2 12.2L105.6 39H123l-18.4 20.6L125 84h-17.5L95.1 69.4 82.7 84H65.4l20.7-23.1L69 39Z" fill="#0D7C66"/>
+  <path d="M28 32h73" stroke="#F5F7F4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M28 99h73" stroke="#0D7C66" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,11 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic-settings>=2.6.0
+SQLAlchemy>=2.0.30
+psycopg[binary]>=3.2.0
+cryptography>=43.0.0
+hyperliquid-python-sdk>=0.18.0
+eth-account>=0.13.0
+eth-utils>=5.0.0
+stripe>=11.0.0
+pytest>=8.3.0
