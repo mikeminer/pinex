@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from execution_layer.hyperliquid_client import HyperliquidExecutor
 from execution_layer.models import ExecutionLog, Tenant, TradingAccount
 from execution_layer.plans import get_plan, serialize_plan
+from execution_layer.trust_rewards import apply_trust_rewards_plan, effective_plan_code
 from execution_layer.schemas import AccountCreate, TenantCreate, TradingViewSignal
 from execution_layer.security import decrypt_secret, encrypt_secret, generate_token, hash_secret, verify_secret
 
@@ -97,7 +98,7 @@ def usage_snapshot(db: Session, tenant_id: str) -> dict[str, int]:
 
 
 def create_account(db: Session, tenant: Tenant, payload: AccountCreate) -> TradingAccount:
-    plan = get_plan(tenant.plan)
+    plan = get_plan(effective_plan_code(tenant))
     account_count = db.scalar(select(func.count(TradingAccount.id)).where(TradingAccount.tenant_id == tenant.id)) or 0
     if account_count >= plan.accounts:
         raise ValueError(f"{plan.name} allows up to {plan.accounts} trading accounts")
@@ -183,7 +184,8 @@ def process_tradingview_webhook(
     if not signal.secret or not verify_secret(signal.secret, tenant.webhook_secret_hash):
         raise PermissionError("Invalid webhook secret")
 
-    plan = get_plan(tenant.plan)
+    apply_trust_rewards_plan(db, tenant)
+    plan = get_plan(effective_plan_code(tenant))
     usage = usage_snapshot(db, tenant.id)
     if usage["webhooks"] >= plan.monthly_webhooks:
         raise ValueError(f"{plan.name} monthly webhook limit reached")
@@ -294,7 +296,9 @@ def serialize_account(account: TradingAccount) -> dict[str, Any]:
 
 
 def tenant_dashboard(db: Session, tenant: Tenant) -> dict[str, Any]:
-    plan = get_plan(tenant.plan)
+    plan_code = effective_plan_code(tenant)
+    plan = get_plan(plan_code)
+    trust_rewards = getattr(tenant, "trust_rewards_access", None)
     usage = usage_snapshot(db, tenant.id)
     account_count = db.scalar(select(func.count(TradingAccount.id)).where(TradingAccount.tenant_id == tenant.id)) or 0
     return {
@@ -303,7 +307,7 @@ def tenant_dashboard(db: Session, tenant: Tenant) -> dict[str, Any]:
             "name": tenant.name,
             "slug": tenant.slug,
             "email": tenant.email,
-            "plan": tenant.plan,
+            "plan": plan_code,
             "status": tenant.status,
             "plan_expires_at": tenant.plan_expires_at.isoformat() if tenant.plan_expires_at else None,
             "owner_wallet_address": tenant.owner_wallet_address,
@@ -311,4 +315,10 @@ def tenant_dashboard(db: Session, tenant: Tenant) -> dict[str, Any]:
         "plan": serialize_plan(plan),
         "usage": usage,
         "account_count": int(account_count),
+        "trust_rewards": {
+            "active": bool(trust_rewards and trust_rewards.active),
+            "reward_id": 8,
+            "expires_at": trust_rewards.expires_at.isoformat() if trust_rewards and trust_rewards.expires_at else None,
+            "membership_url": "https://capital.devfridge.cool/rewards#pinex",
+        },
     }

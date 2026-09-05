@@ -13,6 +13,11 @@ La piattaforma include:
 - Dashboard statica in `public/`.
 - Pagamenti SaaS in ETH su Base tramite smart contract buyback della creator coin `pappardelle`.
 - Stripe Checkout e webhook subscription opzionali come fallback.
+- Trust Rewards benefit #8: 30 giorni di piano Pro verificati sul wallet SIWE del tenant tramite Robinhood Chain.
+
+## Trust Rewards
+
+Un membro che brucia 20.000 punti per il benefit Pinex (#8) riceve il piano Pro fino alla scadenza dell'accesso on-chain. Pinex verifica server-side il wallet proprietario già autenticato con SIWE tramite `https://capital.devfridge.cool/api/rewards/{wallet}`; un indirizzo dichiarato dal client non può sbloccare il piano. Il controllo fallisce in modalità chiusa se l'API membership non è raggiungibile.
 
 ## Setup locale
 

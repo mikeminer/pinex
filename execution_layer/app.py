@@ -50,6 +50,7 @@ from execution_layer.services import (
     test_account_connection,
 )
 from execution_layer.settings import get_settings
+from execution_layer.trust_rewards import apply_trust_rewards_plan
 from execution_layer.web3_auth import (
     create_login_message,
     revoke_session,
@@ -114,6 +115,7 @@ def current_tenant(
         raise HTTPException(status_code=401, detail="Invalid API key or session token")
     if tenant.status != "active":
         raise HTTPException(status_code=403, detail="Tenant is not active")
+    apply_trust_rewards_plan(db, tenant)
     return tenant
 
 

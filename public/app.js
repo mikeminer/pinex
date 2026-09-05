@@ -1011,11 +1011,16 @@ function renderAuth() {
 
 function renderDashboard(data) {
   state.tenant = data;
-  $("#metric-plan").textContent = data.plan.name;
+  const rewardsExpiry = data.trust_rewards?.expires_at
+    ? new Date(data.trust_rewards.expires_at).toLocaleDateString(locale())
+    : "";
+  $("#metric-plan").textContent = data.trust_rewards?.active
+    ? `${data.plan.name} · Trust Rewards${rewardsExpiry ? ` · ${rewardsExpiry}` : ""}`
+    : data.plan.name;
   $("#metric-webhooks").textContent = `${data.usage.webhooks}/${data.plan.monthly_webhooks}`;
   $("#metric-orders").textContent = `${data.usage.orders}/${data.plan.monthly_orders}`;
   $("#metric-accounts").textContent = `${data.account_count}/${data.plan.accounts}`;
-  if (data.tenant.plan_expires_at) {
+  if (data.tenant.plan_expires_at && !data.trust_rewards?.active) {
     $("#metric-plan").textContent = `${data.plan.name} · ${new Date(data.tenant.plan_expires_at).toLocaleDateString(locale())}`;
   }
   if (data.tenant.owner_wallet_address) {
